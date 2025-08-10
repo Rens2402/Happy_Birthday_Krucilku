@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Selamat Ulang Tahun Devi Aulia Kartika 🎂</title>
+<style>
+  :root{
+    --card-w: 360px;
+    --accent: #ff5fa2;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: radial-gradient(circle at 10% 10%, #fff9f2, #ffeef8 20%, #fffaf0 60%, #fff);
+    font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+    overflow:hidden;
+    color:#333;
+  }
+  .card{
+    width:var(--card-w);
+    padding:22px;
+    border-radius:18px;
+    background:linear-gradient(180deg, #ffffffef, #fff7fb);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    text-align:center;
+    position:relative;
+    z-index:10;
+  }
+  h1{margin:6px 0 6px; font-size:1.3rem}
+  .sub{font-size:0.95rem; margin-bottom:12px; color:#555}
+  .btn{
+    display:inline-block;
+    background:var(--accent);
+    color:#fff;
+    border:0;
+    padding:10px 14px;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 6px 14px rgba(255,95,162,0.18);
+  }
+  .btn:active{transform:translateY(1px)}
+  #hasil{margin-top:14px; min-height:44px; font-weight:700; font-size:1rem; color:#222}
+  .balloon{
+    position:fixed;
+    bottom:-120px;
+    width:50px;height:70px;border-radius:24px 24px 10px 10px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.12);
+    transform-origin:center;
+    z-index:2;
+    pointer-events:none;
+  }
+  .balloon .string{
+    position:absolute; left:50%; transform:translateX(-50%);
+    bottom:-40px; width:2px; height:40px; background:#666;
+  }
+  @keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-120vh); opacity: 0; }
+  }
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: red;
+    animation: fall 3s linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🎉 Selamat Ulang Tahun, Devi Aulia Kartika! 🎉</h1>
+    <p class="sub">Krucilll, hari ini adalah hari spesial banget, karena hari ini seorang perempuan dengan kegembiraan nya yang menghangatkan dunia ku telah lahir 🤍</p>
+    <button class="btn" onclick="tunjukinUcapan()">Klik untuk lihat ucapan</button>
+    <p id="hasil"></p>
+</div>
+
+<!-- Backsound piano manis -->
+<audio id="backsound" src="https://cdn.pixabay.com/download/audio/2023/03/24/audio_7134b96441.mp3?filename=romantic-piano-loop-141894.mp3" autoplay loop></audio>
+
+<!-- Lagu Happy Birthday -->
+<audio id="song" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5b76e81818.mp3?filename=happy-birthday-240277.mp3"></audio>
+
+<script>
+const ucapanLucuNatural = [
+    "Happy Birthday Krucil 💖, Hari ini hari spesial kamu dan aku cuma pengen bilang makasih ya udah jadi bagian dari hidup aku. ",
+    "Aku suka senyum kamu, cara kamu dengerin aku, cara kamu peduli ke aku, semuanya tentang kamu aku suka. ada kamu membuat warna baru di hidup aku dan selalu memberikan kehangatan di setiap hari aku dan membuat aku ngerasa dicintai dan diterima dengan segala kekurangan yang aku punya, makasih ya udah sabar sama aku, udah bikin aku ngerasa spesial, dan udah kasih rasa yang nggak pernah aku sangka sebelumnya.",
+    "Doa aku di hari spesial kamu, semoga semua yang kamu impikan pelan-pelan jadi kenyataan, semoga kamu selalu dikelilingi hal-hal baik, dan semoga kamu terus sehat, bahagia, dan nggak pernah ngerasa sendirian. karena aku di sini selalu buat kamu. mendukung kamu, temenin kamu, dan sayang kamu, dengan sepenuh hati. ",
+    "Dan aku berharap kita bisa selalu bareng dan saling melengkapi satu sama lain entah itu sampai kapan, Happy Birthday Sayangku Krucil. I love you, now and always. 💐"
+];
+
+function tunjukinUcapan() {
+    const hasil = document.getElementById("hasil");
+    const randomIndex = Math.floor(Math.random() * ucapanLucuNatural.length);
+    hasil.textContent = ucapanLucuNatural[randomIndex];
+
+    // Hentikan backsound, mainkan lagu ultah
+    document.getElementById("backsound").pause();
+    document.getElementById("song").play();
+
+    buatConfetti();
+}
+
+function buatBalon() {
+    const colors = ["#ff5fa2", "#ffd166", "#06d6a0", "#118ab2", "#ef476f"];
+    const balloon = document.createElement("div");
+    balloon.classList.add("balloon");
+    balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+    balloon.style.left = Math.random() * 100 + "vw";
+    balloon.style.animation = 'floatUp ${4 + Math.random() * 4}s linear forwards';
+    const string = document.createElement("div");
+    string.classList.add("string");
+    balloon.appendChild(string);
+    document.body.appendChild(balloon);
+    setTimeout(() => balloon.remove(), 7000);
+}
+setInterval(buatBalon, 500);
+
+function buatConfetti() {
+    for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = 'hsl(${Math.random() * 360}, 100%, 50%)';
+        confetti.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
